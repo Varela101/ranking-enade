@@ -4,15 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ranking Enade 2025 e 2023</title>
-<meta name="claude:search" content="Site com o ranking nacional das notas do Enade 2025 e 2023 por área de curso, a partir dos microdados do Inep. A pessoa escolhe o ano e a área, digita a nota geral e vê sua posição no Brasil e no estado, sobre um histograma da distribuição. Mostra também, para cada curso, o ranking de faculdades (IES) pelo número de alunos entre as 100 maiores notas e a lista dessas notas, em fundo azul-gelo e tinta escura com destaque rosa.">
+<meta name="claude:search" content="Site com o ranking nacional das notas do Enade 2025 e 2023 por área de curso, a partir dos microdados do Inep. A pessoa escolhe o ano e a área, digita a nota geral e vê sua posição no Brasil e no estado, sobre um histograma da distribuição. Mostra também, para cada curso, o ranking de faculdades (IES) pelo número de alunos entre as 100 maiores notas e a lista dessas notas, em fundo azul-gelo e tinta escura com destaque rosa, com modo claro e escuro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--mut:light-dark(#3b5864,#9dbccb);--card:light-dark(#fff,#0b3242);--line:light-dark(#b6d8e4,#1b4a5b);--acc:#ff2e7e;--accs:light-dark(#d4105f,#ff5a98);--hero:#06222e;--heroink:#dff1f7;--bar:light-dark(#06222e,#9fd6ea)}
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--mut:light-dark(#3b5864,#9dbccb);--card:light-dark(#fff,#0b3242);--line:light-dark(#b6d8e4,#1b4a5b);--acc:#ff2e7e;--accs:light-dark(#d4105f,#ff5a98);--hero:light-dark(#fff,#031820);--bar:light-dark(#0b4a63,#9fd6ea)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hero:#031820}}
-:root[data-theme=dark]{--hero:#031820}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -23,7 +21,10 @@ h3{font-size:20px}
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.hero{background:var(--hero);color:var(--heroink);--ink:#dff1f7;--mut:#9dbccb;--line:#1d4c5d;--card:#0b3242;--bar:#9fd6ea;color-scheme:dark}
+.hero{background:var(--hero);--card:light-dark(#eef8fb,#0b3242)}
+.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.tema{flex:none;display:inline-flex;align-items:center;gap:8px}
+.tema svg{width:18px;height:18px}
 nav.scroll{display:flex;gap:8px;overflow-x:auto;margin-top:18px}
 nav a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
 nav a:hover{border-color:var(--acc)}
@@ -82,12 +83,13 @@ footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
 @media(prefers-reduced-motion:no-preference){.row .bar i{transition:width .3s}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>try{const t=localStorage.getItem('enade25:tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
 <header class="band hero" id="posicao">
  <div class="wrap">
-  <h1>Qual foi sua posição no Enade?</h1>
+  <div class="top"><h1>Qual foi sua posição no Enade?</h1><button type="button" id="tema" class="tema" aria-label="Alternar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span id="temat">Modo claro</span></button></div>
   <p class="lede" id="lede">Escolha o ano e a área do seu curso e digite sua nota geral para ver em que lugar você ficou entre todos os estudantes do Brasil que fizeram a prova.</p>
   <nav class="scroll" aria-label="Seções">
    <a href="#posicao">Minha posição</a><a href="#top100">Faculdades no top 100 por curso</a><a href="#metodo">Como foi calculado</a>
@@ -215,9 +217,8 @@ function draw(){
  const bins=new Array(101).fill(0);const lo=a.h[0];
  for(let j=1;j<a.h.length;j++)bins[Math.min(100,Math.floor((lo+j-1)/10))]+=a.h[j];
  const mx=Math.max(...bins),bw=W/101,x=readNota();
- const ink=getComputedStyle(svg).getPropertyValue('--bar').trim()||'#9fd6ea';
- let g='';
- bins.forEach((c,i)=>{if(!c)return;const h=(c/mx)*(H-pb-pt);const on=x!==null&&i>=Math.floor(x/10);g+=`<rect x="${(i*bw).toFixed(1)}" y="${(H-pb-h).toFixed(1)}" width="${Math.max(1,bw-1).toFixed(1)}" height="${h.toFixed(1)}" fill="${on?'var(--acc)':ink}" opacity="${on?1:.55}"/>`});
+  let g='';
+ bins.forEach((c,i)=>{if(!c)return;const h=(c/mx)*(H-pb-pt);const on=x!==null&&i>=Math.floor(x/10);g+=`<rect x="${(i*bw).toFixed(1)}" y="${(H-pb-h).toFixed(1)}" width="${Math.max(1,bw-1).toFixed(1)}" height="${h.toFixed(1)}" fill="${on?'var(--acc)':'var(--bar)'}" opacity="${on?1:.5}"/>`});
  for(const t of [0,20,40,60,80,100])g+=`<text x="${Math.min(W-14,Math.max(8,(t+.5)*bw))}" y="${H-6}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">${t}</text>`;
  if(x!==null){const px=(x/10+.5)*bw,anchor=px>W*.75?'end':'start',dx=anchor==='end'?-6:6;g+=`<line x1="${px}" x2="${px}" y1="${pt-8}" y2="${H-pb}" stroke="var(--acc)" stroke-width="2"/><text x="${px+dx}" y="${pt-10}" text-anchor="${anchor}" font-size="14" font-weight="600" fill="var(--acc)">sua nota ${nt(x)}</text>`}
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -258,6 +259,13 @@ function boot(d){
  const ro=new ResizeObserver(draw);ro.observe($('hist'));
 }
 
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const temaLabel=()=>{$('temat').textContent=isDark()?'Modo claro':'Modo escuro'};
+$('tema').addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;store.set('tema',t);temaLabel()});
+mq.addEventListener?.('change',temaLabel);
+new MutationObserver(temaLabel).observe(root,{attributes:true,attributeFilter:['data-theme']});
+temaLabel();
 $('frm').addEventListener('submit',e=>{e.preventDefault();calc()});
 $('frm2').addEventListener('submit',e=>e.preventDefault());
 $('nota').addEventListener('input',calc);
