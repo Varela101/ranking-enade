@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking Enade 2025 e 2023</title>
+<meta name="claude:search" content="Site com o ranking nacional das notas do Enade 2025 e 2023 por área de curso, a partir dos microdados do Inep. A pessoa escolhe o ano e a área, digita a nota geral e vê sua posição no Brasil e no estado, sobre um histograma da distribuição. Mostra também, para cada curso, o ranking de faculdades (IES) pelo número de alunos entre as 100 maiores notas, a lista dessas notas e o líder de cada curso, em fundo azul-gelo e tinta escura com destaque rosa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--mut:light-dark(#3b5864,#9dbccb);--card:light-dark(#fff,#0b3242);--line:light-dark(#b6d8e4,#1b4a5b);--acc:#ff2e7e;--accs:light-dark(#d4105f,#ff5a98);--hero:#06222e;--heroink:#dff1f7;--bar:light-dark(#06222e,#9fd6ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hero:#031820}}
+:root[data-theme=dark]{--hero:#031820}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:20px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero);color:var(--heroink);--ink:#dff1f7;--mut:#9dbccb;--line:#1d4c5d;--card:#0b3242;--bar:#9fd6ea;color-scheme:dark}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;margin-top:18px}
+nav a{flex:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{border-color:var(--acc)}
+.lede{color:var(--mut);max-width:68ch;margin:12px 0 0}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(24px,3vw,40px);align-items:start}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:500;font-size:15px;margin:0 0 6px}
+.f{margin-bottom:16px}
+select,input{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input.big{font:700 34px "Space Grotesk",Inter,sans-serif;min-height:68px}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+.res .pos{font:700 clamp(44px,8vw,88px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.res .pos small{font-size:.32em;font-weight:500;color:var(--mut);letter-spacing:0}
+.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin:16px 0 8px}
+.figs div{min-width:120px}
+.figs b{display:block;font:700 26px "Space Grotesk",Inter,sans-serif}
+.figs span{font-size:14px;color:var(--mut)}
+.acc{color:var(--acc)}
+svg.chart{display:block;width:100%;height:220px;margin-top:8px}
+.msg{color:var(--mut)}
+.pick{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:12px}
+.pick.wide{max-width:640px;margin-top:20px}
+.pick.wide .f{margin-bottom:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,48px);margin-top:20px}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+.sub{color:var(--mut);font-size:15px;margin:6px 0 14px}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--card);border:1px solid transparent;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.row:hover,.row.on{border-color:var(--acc)}
+.row .rk{font:700 15px "Space Grotesk",Inter,sans-serif;color:var(--mut)}
+.row .nm{font-weight:600;overflow-wrap:anywhere}
+.row .nm small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.row .n{font:700 22px "Space Grotesk",Inter,sans-serif;text-align:right}
+.row .bar{grid-column:2/4;height:8px;border-radius:4px;background:color-mix(in srgb,var(--bar) 14%,transparent)}
+.row .bar i{display:block;height:100%;border-radius:4px;background:var(--bar)}
+.row:first-child .bar i,.row.on .bar i{background:var(--acc)}
+.tw{overflow-x:auto;background:var(--card);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut);position:sticky;top:0;background:var(--card)}
+td.num{font:700 16px "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+tr.go{cursor:pointer}tr.go:hover td{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+tr.hl td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.ctl input{max-width:360px}
+.chip{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);margin:2px 4px 2px 0;white-space:nowrap}
+.load{height:4px;background:var(--line);border-radius:2px;overflow:hidden;max-width:340px;margin-top:10px}
+.load i{display:block;height:100%;width:0;background:var(--acc)}
+footer{border-top:1px solid var(--line)}
+footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
+.lt{font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:calc(8em + 10px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font:400 13px Inter,sans-serif}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.row .bar i{transition:width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero" id="posicao">
+ <div class="wrap">
+  <h1>Qual foi sua posição no Enade?</h1>
+  <p class="lede" id="lede">Escolha o ano e a área do seu curso e digite sua nota geral para ver em que lugar você ficou entre todos os estudantes do Brasil que fizeram a prova.</p>
+  <nav class="scroll" aria-label="Seções">
+   <a href="#posicao">Minha posição</a><a href="#top100">Faculdades no top 100 por curso</a><a href="#geral">Líderes de cada curso</a><a href="#metodo">Como foi calculado</a>
+  </nav>
+  <div class="calc">
+   <form id="frm" autocomplete="off">
+    <div class="pick">
+     <div class="f"><label for="ano">Ano da prova</label><select id="ano"></select></div>
+     <div class="f"><label for="area">Área do curso</label><select id="area"></select></div>
+    </div>
+    <div class="f"><label for="nota">Nota geral (0 a 100)</label><input id="nota" class="big" type="text" inputmode="decimal" placeholder="72,4" value="72,4">
+     <p class="hint" id="formula">É a nota geral do boletim de desempenho. Use uma casa decimal.</p></div>
+    <div class="f"><label for="uf">Estado do curso (opcional)</label><select id="uf"><option value="">Todos</option></select></div>
+   </form>
+   <div class="res" aria-live="polite">
+    <div id="out"><p class="msg">Carregando os dados do Inep…</p><div class="load"><i id="bar"></i></div><p class="hint" id="bytes"></p></div>
+    <svg class="chart" id="hist" role="img" aria-label="Distribuição das notas da área"></svg>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="top100">
+ <div class="wrap">
+  <h2 id="t2">Faculdades com mais alunos no top 100, por curso</h2>
+  <p class="sub" id="s2">Escolha o curso: as faculdades aparecem ordenadas por quantos alunos ficaram entre as 100 maiores notas do país naquele curso.</p>
+  <form class="pick wide" id="frm2" autocomplete="off">
+   <div class="f"><label for="ano2">Ano da prova</label><select id="ano2"></select></div>
+   <div class="f"><label for="area2">Área do curso</label><select id="area2"></select></div>
+  </form>
+  <div class="cols">
+   <div>
+    <h3 id="rankh">Faculdades no top 100</h3>
+    <p class="sub" id="ranksub"></p>
+    <div class="rows" id="rank"></div>
+   </div>
+   <div>
+    <h3 id="lsth">As 100 maiores notas</h3>
+    <p class="sub" id="lstsub">Toque numa faculdade ao lado para destacar seus alunos.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Posição</th><th>Nota</th><th>Faculdade</th><th>Curso em</th></tr></thead><tbody id="lst"></tbody></table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="geral">
+ <div class="wrap">
+  <h2 id="t3">Líderes de cada curso</h2>
+  <p class="sub" id="s3">As três faculdades com mais alunos no top 100 de cada curso, no ano escolhido acima. Toque num curso para ver o ranking completo.</p>
+  <div class="tw"><table class="stack"><thead><tr><th>Curso</th><th>1º lugar</th><th>2º lugar</th><th>3º lugar</th></tr></thead><tbody id="gl"></tbody></table></div>
+ </div>
+</section>
+
+<footer class="band" id="metodo">
+ <div class="wrap">
+  <h3>Como foi calculado</h3>
+  <ul>
+   <li>Fonte: Inep, microdados do Enade 2025 (bacharelados e cursos superiores de tecnologia) e do Enade 2023. Cada edição avalia áreas diferentes: 2025 traz cursos como Direito, Administração e Psicologia; 2023, as áreas de saúde, agrárias e engenharias.</li>
+   <li>Nomes das faculdades: planilhas do Conceito Enade 2025 e 2023 (Inep), pelo código e-MEC da IES. Quando a IES aparece nas duas, vale o nome mais recente, de 2025.</li>
+   <li>Entram só os estudantes "presentes com resultado válido" (TP_PRES = 555) com nota geral (NT_GER) preenchida: <span id="nval"></span>.</li>
+   <li>A nota geral é calculada de forma diferente em cada edição: em 2025, prova objetiva com peso 80% e discursiva com peso 20%; em 2023, formação geral com peso 25% e componente específico com peso 75%. Por isso cada ano tem seu próprio ranking.</li>
+   <li>Os microdados são anônimos: não há nome nem inscrição, por isso a posição é calculada pela nota que você digita. Posição = 1 + número de estudantes da mesma área e do mesmo ano com nota maior que a sua. Quem tem a mesma nota divide a posição.</li>
+   <li>O ranking é por área de avaliação do Enade (ex.: todos os cursos de Direito do país juntos), somando cursos presenciais e a distância.</li>
+   <li>Top 100: as 100 maiores notas de cada área. Quem empatou com a 100ª nota também entra, por isso algumas áreas têm até 107 alunos.</li>
+   <li>Ordem das faculdades em cada curso: número de alunos no top 100, depois a melhor nota e a nota média desses alunos.</li>
+  </ul>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('pt-BR');
+const nt=t=>(t/10).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pct=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:x<1?2:1});
+const small=new Set(['de','da','do','das','dos','e','em','para','a','o']);
+const tc=s=>{if(s!==s.toUpperCase())return s;return s.toLowerCase().split(' ').map((w,i)=>i&&small.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ')};
+const store={get(k){try{return localStorage.getItem('enade25:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('enade25:'+k,v)}catch(e){}}};
+const DEF={2025:'DIREITO',2023:'Medicina'};
+let D,A={},sel={ies:null};
+
+const iesLabel=i=>{const x=D.ies[i]||{s:'',n:'IES código '+i};return{s:x.s||'',n:tc(x.n),k:x.k||''}};
+const cur=()=>A[$('ano').value]?.[$('area').value];
+const cur2=()=>A[$('ano2').value]?.[$('area2').value];
+
+function stats(h,x){ // h=[lo,counts...], x em décimos
+ const lo=h[0];let gt=0,eq=0,lt=0,n=0;
+ for(let j=1;j<h.length;j++){const t=lo+j-1,c=h[j];n+=c;if(t>x)gt+=c;else if(t===x)eq+=c;else lt+=c}
+ return{n,gt,eq,lt,pos:gt+1};
+}
+
+function readNota(){
+ const v=parseFloat($('nota').value.replace(',','.'));
+ if(!isFinite(v)||v<0||v>100)return null;
+ return Math.round(v*10);
+}
+
+function fillAreas(yearSel,areaSel,key){
+ const y=$(yearSel).value,areas=D.anos[y].areas;
+ const saved=store.get(key+y),def=areas.find(a=>a.nome===DEF[y])||areas[0];
+ $(areaSel).innerHTML=areas.map(a=>`<option value="${a.id}">${esc(tc(a.nome))} (${esc(a.grau)})</option>`).join('');
+ $(areaSel).value=A[y][saved]?saved:def.id;
+}
+
+function calc(){
+ const a=cur(),x=readNota(),uf=$('uf').value,y=$('ano').value;
+ if(!a)return;
+ store.set('ano',y);store.set('area'+y,$('area').value);store.set('nota',$('nota').value);store.set('uf',uf);
+ $('formula').textContent=`É a nota geral do boletim de desempenho do Enade ${y} (${D.anos[y].formula}). Use uma casa decimal.`;
+ if(x===null){$('out').innerHTML='<p class="msg">Digite uma nota entre 0 e 100, como 72,4.</p>';draw();return}
+ const s=stats(a.h,x),top=(s.pos/s.n)*100,better=(s.lt/s.n)*100;
+ let ufHtml='';
+ if(uf&&a.uf[uf]){const u=stats(a.uf[uf],x);ufHtml=`<div><b>${fmt(u.pos)}º <span style="font-weight:500;font-size:16px">de ${fmt(u.n)}</span></b><span>posição em ${esc(uf)}</span></div>`}
+ else if(uf)ufHtml=`<div><b>—</b><span>nenhum participante em ${esc(uf)} nesta área</span></div>`;
+ const tier=x>=a.corte?100:[200,300,500,1000,2000,3000,5000,10000,20000,30000,50000].find(t=>s.pos<=t&&t<s.n*.8);
+ $('out').innerHTML=`<div class="pos">${fmt(s.pos)}º <small>de ${fmt(s.n)}</small></div>
+ <p class="lede" style="margin-top:8px">em ${esc(tc(a.nome))} no Brasil, no Enade ${esc(y)}, com nota ${nt(x)}.${tier?` <span class="acc lt">Essa nota está no top ${fmt(tier)} nacional.</span>`:''}</p>
+ <div class="figs">
+  <div><b class="acc">top ${pct(top)}%</b><span>dos participantes</span></div>
+  <div><b>${pct(better)}%</b><span>tiraram nota menor</span></div>
+  <div><b>${fmt(s.eq)}</b><span>${s.eq===1?'pessoa':'pessoas'} com nota ${nt(x)}</span></div>
+  ${ufHtml}
+ </div>`;
+ draw();
+}
+
+function draw(){
+ const svg=$('hist'),a=D&&cur();if(!a)return;
+ const W=svg.clientWidth||600,H=220,pb=26,pt=26;
+ const bins=new Array(101).fill(0);const lo=a.h[0];
+ for(let j=1;j<a.h.length;j++)bins[Math.min(100,Math.floor((lo+j-1)/10))]+=a.h[j];
+ const mx=Math.max(...bins),bw=W/101,x=readNota();
+ const ink=getComputedStyle(svg).getPropertyValue('--bar').trim()||'#9fd6ea';
+ let g='';
+ bins.forEach((c,i)=>{if(!c)return;const h=(c/mx)*(H-pb-pt);const on=x!==null&&i>=Math.floor(x/10);g+=`<rect x="${(i*bw).toFixed(1)}" y="${(H-pb-h).toFixed(1)}" width="${Math.max(1,bw-1).toFixed(1)}" height="${h.toFixed(1)}" fill="${on?'var(--acc)':ink}" opacity="${on?1:.55}"/>`});
+ for(const t of [0,20,40,60,80,100])g+=`<text x="${Math.min(W-14,Math.max(8,(t+.5)*bw))}" y="${H-6}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">${t}</text>`;
+ if(x!==null){const px=(x/10+.5)*bw,anchor=px>W*.75?'end':'start',dx=anchor==='end'?-6:6;g+=`<line x1="${px}" x2="${px}" y1="${pt-8}" y2="${H-pb}" stroke="var(--acc)" stroke-width="2"/><text x="${px+dx}" y="${pt-10}" text-anchor="${anchor}" font-size="14" font-weight="600" fill="var(--acc)">sua nota ${nt(x)}</text>`}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=g;
+}
+
+function fillUf(){
+ const a=cur(),c=$('uf').value||store.get('uf')||'';
+ const ufs=Object.keys(a.uf).sort();
+ $('uf').innerHTML='<option value="">Todos</option>'+ufs.map(u=>`<option${u===c?' selected':''}>${esc(u)}</option>`).join('');
+}
+
+function top(){
+ const a=cur2(),y=$('ano2').value;if(!a)return;
+ store.set('ano2',y);store.set('area2'+y,$('area2').value);
+ $('ranksub').textContent=`${fmt(a.rank.length)} faculdades têm alunos entre as ${fmt(a.nTop)} maiores notas de ${tc(a.nome)} no Enade ${y} (de ${fmt(a.n)} participantes). Nota de corte: ${nt(a.corte)}.`;
+ const mx=a.rank[0].n;
+ $('rank').innerHTML=a.rank.map((r,i)=>{const l=iesLabel(r.i);return`<button type="button" class="row${sel.ies===r.i?' on':''}" data-i="${r.i}" aria-pressed="${sel.ies===r.i}"><span class="rk">${i+1}</span><span class="nm">${esc(l.s||l.n)}<small>${esc(l.s?l.n:l.k)}${l.s&&l.k?' · '+esc(l.k):''} · melhor nota ${nt(r.b)}</small></span><span class="n">${r.n}</span><span class="bar"><i style="width:${(r.n/mx*100).toFixed(1)}%"></i></span></button>`}).join('');
+ $('rankh').textContent=`Faculdades no top 100 de ${tc(a.nome)}`;
+ $('lsth').textContent=`As ${a.nTop} maiores notas de ${tc(a.nome)}`;
+ $('lst').innerHTML=a.top.map(r=>{const l=iesLabel(r.i);return`<tr class="${sel.ies===r.i?'hl':''}"><td class="num">${r.p}º</td><td class="num">${nt(r.t)}</td><td>${esc(l.s?l.s+' — '+l.n:l.n)}</td><td>${esc(r.m?tc(r.m)+' ('+r.u+')':r.u)}${r.e?' · EaD':''}</td></tr>`}).join('');
+}
+
+function geral(){
+ const y=$('ano2').value;
+ $('t3').textContent=`Líderes de cada curso no Enade ${y}`;
+ const cell=r=>{if(!r)return'<td></td>';const l=iesLabel(r.i);return`<td><span class="lt">${esc(l.s||l.n)}</span> · ${r.n} ${r.n===1?'aluno':'alunos'}${l.s?'<br><small class="msg">'+esc(l.n)+'</small>':''}</td>`};
+ $('gl').innerHTML=D.anos[y].areas.map(a=>`<tr class="go" data-a="${a.id}" tabindex="0"><td><span class="lt">${esc(tc(a.nome))}</span><br><small class="msg">corte ${nt(a.corte)}</small></td>${[0,1,2].map(k=>cell(a.rank[k])).join('')}</tr>`).join('');
+}
+
+function boot(d){
+ D=d;
+ const anos=Object.keys(d.anos).sort().reverse();
+ for(const y of anos){A[y]={};d.anos[y].areas.forEach(a=>A[y][a.id]=a)}
+ const opts=anos.map(y=>`<option>${esc(y)}</option>`).join('');
+ $('ano').innerHTML=opts;$('ano2').innerHTML=opts;
+ const sa=store.get('ano'),sa2=store.get('ano2');
+ $('ano').value=A[sa]?sa:anos[0];$('ano2').value=A[sa2]?sa2:anos[0];
+ fillAreas('ano','area','area');fillAreas('ano2','area2','area2');
+ const sn=store.get('nota');if(sn)$('nota').value=sn;
+ fillUf();calc();top();geral();
+ const tot=anos.reduce((s,y)=>s+d.anos[y].total,0);
+ $('lede').textContent=`Escolha o ano e a área do seu curso e digite sua nota geral para ver em que lugar você ficou entre os estudantes do Brasil que fizeram a prova. São ${fmt(tot)} notas do Enade ${anos.join(' e ')}.`;
+ $('nval').textContent=anos.map(y=>`${fmt(d.anos[y].total)} notas em ${y}`).join(' e ');
+ const ro=new ResizeObserver(draw);ro.observe($('hist'));
+}
+
+$('frm').addEventListener('submit',e=>{e.preventDefault();calc()});
+$('frm2').addEventListener('submit',e=>e.preventDefault());
+$('nota').addEventListener('input',calc);
+$('uf').addEventListener('change',calc);
+$('ano').addEventListener('change',()=>{fillAreas('ano','area','area');fillUf();calc()});
+$('area').addEventListener('change',()=>{fillUf();calc()});
+$('ano2').addEventListener('change',()=>{fillAreas('ano2','area2','area2');sel.ies=null;top();geral()});
+$('area2').addEventListener('change',()=>{sel.ies=null;top()});
+$('rank').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;sel.ies=sel.ies===i?null:i;top();const h=document.querySelector('#lst tr.hl');if(h&&window.innerWidth>980)h.scrollIntoView({block:'nearest'})});
+const pick=tr=>{if(!tr)return;$('area2').value=tr.dataset.a;sel.ies=null;top();$('top100').scrollIntoView()};
+$('gl').addEventListener('click',e=>pick(e.target.closest('tr.go')));
+$('gl').addEventListener('keydown',e=>{if(e.key==='Enter')pick(e.target.closest('tr.go'))});
+
+(async()=>{
+ try{
+  const r=await fetch('data.json');if(!r.ok)throw new Error(r.status);
+  const total=+r.headers.get('Content-Length')||0,rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('bytes').textContent=`${(got/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})} MB recebidos`;if(total)$('bar').style.width=Math.min(100,got/total*100)+'%'}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  boot(JSON.parse(new TextDecoder().decode(buf)));
+ }catch(e){$('out').innerHTML='<p class="msg">Não foi possível carregar os dados ('+esc(e.message)+'). Recarregue a página.</p>'}
+})();
+}
+</script>
+</body>
+</html>
