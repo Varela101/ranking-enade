@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ranking Enade 2004 a 2025</title>
-<meta name="claude:search" content="Site com o ranking nacional das notas do Enade de 2004 a 2025 por área de curso, a partir dos microdados do Inep. A pessoa escolhe o ano e a área, digita a nota geral e vê sua posição no Brasil e no estado, sobre um histograma da distribuição. Mostra também, para cada curso, o ranking de faculdades (IES) pelo número de alunos entre as 100 maiores notas e a lista dessas notas, em fundo azul-gelo e tinta escura com destaque rosa, com modo claro e escuro.">
+<meta name="claude:search" content="Site com o ranking nacional das notas do Enade de 2004 a 2025 por área de curso, a partir dos microdados do Inep. A pessoa escolhe o ano e a área, digita a nota geral (com instruções para consultá-la no Sistema Enade) e vê sua posição no Brasil e no estado, sobre um histograma da distribuição. Mostra também, para cada curso, o ranking de faculdades (IES) pelo número de alunos entre as 100 maiores notas e a lista dessas notas, em fundo azul-gelo e tinta escura com destaque rosa, com modo claro e escuro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -78,6 +78,9 @@ tr.hl td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 footer{border-top:1px solid var(--line)}
 footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
 .lt{font-weight:600}
+#nota{background:light-dark(#eef8fb,#0a2c3b)}
+.steps{max-width:75ch;margin:16px 0 0;padding-inline-start:1.4em;display:grid;gap:8px}
+.steps a,.hint a{color:var(--accs);font-weight:600}
 .note{max-width:75ch;margin:0 0 4px;padding:10px 14px;border-inline-start:3px solid var(--acc);background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:calc(8em + 10px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font:400 13px Inter,sans-serif}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.row .bar i{transition:width .3s}}
@@ -92,7 +95,7 @@ footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
   <div class="top"><h1>Qual foi sua posição no Enade?</h1><button type="button" id="tema" class="tema" aria-label="Alternar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span id="temat">Modo claro</span></button></div>
   <p class="lede" id="lede">Escolha o ano e a área do seu curso e digite sua nota geral para ver em que lugar você ficou entre todos os estudantes do Brasil que fizeram a prova.</p>
   <nav class="scroll" aria-label="Seções">
-   <a href="#posicao">Minha posição</a><a href="#top100">Faculdades no top 100 por curso</a><a href="#metodo">Como foi calculado</a>
+   <a href="#posicao">Minha posição</a><a href="#nota">Como ver sua nota</a><a href="#top100">Faculdades no top 100 por curso</a><a href="#metodo">Como foi calculado</a>
   </nav>
   <div class="calc">
    <form id="frm" autocomplete="off">
@@ -101,7 +104,8 @@ footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
      <div class="f"><label for="area">Área do curso</label><select id="area"></select></div>
     </div>
     <div class="f"><label for="nota">Nota geral (0 a 100)</label><input id="nota" class="big" type="text" inputmode="decimal" placeholder="72,4" value="72,4">
-     <p class="hint" id="formula">É a nota geral do boletim de desempenho. Use uma casa decimal.</p></div>
+     <p class="hint" id="formula">É a nota geral do boletim de desempenho. Use uma casa decimal.</p>
+     <p class="hint"><a href="#nota">Onde encontro minha nota?</a></p></div>
     <div class="f"><label for="uf">Estado do curso (opcional)</label><select id="uf"><option value="">Todos</option></select></div>
    </form>
    <div class="res" aria-live="polite">
@@ -111,6 +115,19 @@ footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
   </div>
  </div>
 </header>
+
+<section class="band" id="nota">
+ <div class="wrap">
+  <h2>Como ver sua nota individual</h2>
+  <p class="sub">A nota de cada estudante não aparece nos microdados, que são anônimos. Ela fica no seu boletim de desempenho, no Sistema Enade do Inep.</p>
+  <ol class="steps">
+   <li>Acesse o Sistema Enade: <a href="https://enade.inep.gov.br/enade/#!/index">enade.inep.gov.br</a>. O Inep recomenda usar Google Chrome ou Mozilla Firefox.</li>
+   <li>Clique em <b>Entrar no Sistema Enade</b> e faça login com sua conta gov.br (CPF e senha).</li>
+   <li>Abra o seu boletim de desempenho (resultado individual) da edição em que você fez a prova.</li>
+   <li>Copie a <b>nota geral</b> do boletim e digite aqui em cima, escolhendo o mesmo ano e a área do seu curso.</li>
+  </ol>
+ </div>
+</section>
 
 <section class="band" id="top100">
  <div class="wrap">

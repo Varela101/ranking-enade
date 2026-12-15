@@ -11,6 +11,15 @@ Site para consultar a posição no ranking nacional das notas do Enade, por áre
 - **Minha posição:** escolha o ano (de 2004 a 2025), a área do curso e digite a nota geral. O site mostra a posição no Brasil e, se quiser, no estado, além da distribuição das notas.
 - **Faculdades com mais alunos no top 100, por curso:** ranking das IES pela quantidade de alunos entre as 100 maiores notas de cada área, com a lista dessas notas.
 
+## Como ver sua nota individual
+
+A nota de cada estudante não está nos microdados (que são anônimos). Ela aparece no boletim de desempenho, no Sistema Enade do Inep:
+
+1. Acesse https://enade.inep.gov.br/enade/#!/index (o Inep recomenda Google Chrome ou Mozilla Firefox).
+2. Clique em **Entrar no Sistema Enade** e faça login com sua conta gov.br.
+3. Abra o boletim de desempenho (resultado individual) da edição em que você fez a prova.
+4. Use a **nota geral** do boletim no site, escolhendo o mesmo ano e a área do seu curso.
+
 ## Dados e método
 
 - Fonte: Inep, microdados do Enade de 2004 a 2025 (não houve Enade em 2020; de 2024 o Inep publicou só os microdados de licenciaturas). Nomes das IES das planilhas de Conceito Enade (2025, 2023, 2022, 2021 e 2019).
