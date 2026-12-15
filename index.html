@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ranking Enade 2025 e 2023</title>
-<meta name="claude:search" content="Site com o ranking nacional das notas do Enade 2025 e 2023 por área de curso, a partir dos microdados do Inep. A pessoa escolhe o ano e a área, digita a nota geral e vê sua posição no Brasil e no estado, sobre um histograma da distribuição. Mostra também, para cada curso, o ranking de faculdades (IES) pelo número de alunos entre as 100 maiores notas, a lista dessas notas e o líder de cada curso, em fundo azul-gelo e tinta escura com destaque rosa.">
+<meta name="claude:search" content="Site com o ranking nacional das notas do Enade 2025 e 2023 por área de curso, a partir dos microdados do Inep. A pessoa escolhe o ano e a área, digita a nota geral e vê sua posição no Brasil e no estado, sobre um histograma da distribuição. Mostra também, para cada curso, o ranking de faculdades (IES) pelo número de alunos entre as 100 maiores notas e a lista dessas notas, em fundo azul-gelo e tinta escura com destaque rosa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -68,7 +68,6 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;font-size:14px;color:var(--mut);position:sticky;top:0;background:var(--card)}
 td.num{font:700 16px "Space Grotesk",Inter,sans-serif;white-space:nowrap}
-tr.go{cursor:pointer}tr.go:hover td{background:color-mix(in srgb,var(--acc) 8%,transparent)}
 tr.hl td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .ctl input{max-width:360px}
@@ -78,6 +77,7 @@ tr.hl td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 footer{border-top:1px solid var(--line)}
 footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
 .lt{font-weight:600}
+.note{max-width:75ch;margin:0 0 4px;padding:10px 14px;border-inline-start:3px solid var(--acc);background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:calc(8em + 10px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font:400 13px Inter,sans-serif}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.row .bar i{transition:width .3s}}
 </style>
@@ -90,7 +90,7 @@ footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
   <h1>Qual foi sua posição no Enade?</h1>
   <p class="lede" id="lede">Escolha o ano e a área do seu curso e digite sua nota geral para ver em que lugar você ficou entre todos os estudantes do Brasil que fizeram a prova.</p>
   <nav class="scroll" aria-label="Seções">
-   <a href="#posicao">Minha posição</a><a href="#top100">Faculdades no top 100 por curso</a><a href="#geral">Líderes de cada curso</a><a href="#metodo">Como foi calculado</a>
+   <a href="#posicao">Minha posição</a><a href="#top100">Faculdades no top 100 por curso</a><a href="#metodo">Como foi calculado</a>
   </nav>
   <div class="calc">
    <form id="frm" autocomplete="off">
@@ -114,6 +114,7 @@ footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
  <div class="wrap">
   <h2 id="t2">Faculdades com mais alunos no top 100, por curso</h2>
   <p class="sub" id="s2">Escolha o curso: as faculdades aparecem ordenadas por quantos alunos ficaram entre as 100 maiores notas do país naquele curso.</p>
+  <p class="note">Este ranking compara apenas notas individuais de estudantes. Ele não mede a qualidade dos cursos nem das faculdades: uma faculdade grande tende a ter mais alunos no top 100 só por ter mais participantes.</p>
   <form class="pick wide" id="frm2" autocomplete="off">
    <div class="f"><label for="ano2">Ano da prova</label><select id="ano2"></select></div>
    <div class="f"><label for="area2">Área do curso</label><select id="area2"></select></div>
@@ -133,17 +134,10 @@ footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
  </div>
 </section>
 
-<section class="band" id="geral">
- <div class="wrap">
-  <h2 id="t3">Líderes de cada curso</h2>
-  <p class="sub" id="s3">As três faculdades com mais alunos no top 100 de cada curso, no ano escolhido acima. Toque num curso para ver o ranking completo.</p>
-  <div class="tw"><table class="stack"><thead><tr><th>Curso</th><th>1º lugar</th><th>2º lugar</th><th>3º lugar</th></tr></thead><tbody id="gl"></tbody></table></div>
- </div>
-</section>
-
 <footer class="band" id="metodo">
  <div class="wrap">
   <h3>Como foi calculado</h3>
+  <p class="note">O ranking compara apenas as notas individuais dos estudantes. Não é uma avaliação da qualidade dos cursos ou das faculdades; para isso, o Inep publica indicadores próprios, como o Conceito Enade e o CPC.</p>
   <ul>
    <li>Fonte: Inep, microdados do Enade 2025 (bacharelados e cursos superiores de tecnologia) e do Enade 2023. Cada edição avalia áreas diferentes: 2025 traz cursos como Direito, Administração e Psicologia; 2023, as áreas de saúde, agrárias e engenharias.</li>
    <li>Nomes das faculdades: planilhas do Conceito Enade 2025 e 2023 (Inep), pelo código e-MEC da IES. Quando a IES aparece nas duas, vale o nome mais recente, de 2025.</li>
@@ -247,13 +241,6 @@ function top(){
  $('lst').innerHTML=a.top.map(r=>{const l=iesLabel(r.i);return`<tr class="${sel.ies===r.i?'hl':''}"><td class="num">${r.p}º</td><td class="num">${nt(r.t)}</td><td>${esc(l.s?l.s+' — '+l.n:l.n)}</td><td>${esc(r.m?tc(r.m)+' ('+r.u+')':r.u)}${r.e?' · EaD':''}</td></tr>`}).join('');
 }
 
-function geral(){
- const y=$('ano2').value;
- $('t3').textContent=`Líderes de cada curso no Enade ${y}`;
- const cell=r=>{if(!r)return'<td></td>';const l=iesLabel(r.i);return`<td><span class="lt">${esc(l.s||l.n)}</span> · ${r.n} ${r.n===1?'aluno':'alunos'}${l.s?'<br><small class="msg">'+esc(l.n)+'</small>':''}</td>`};
- $('gl').innerHTML=D.anos[y].areas.map(a=>`<tr class="go" data-a="${a.id}" tabindex="0"><td><span class="lt">${esc(tc(a.nome))}</span><br><small class="msg">corte ${nt(a.corte)}</small></td>${[0,1,2].map(k=>cell(a.rank[k])).join('')}</tr>`).join('');
-}
-
 function boot(d){
  D=d;
  const anos=Object.keys(d.anos).sort().reverse();
@@ -264,7 +251,7 @@ function boot(d){
  $('ano').value=A[sa]?sa:anos[0];$('ano2').value=A[sa2]?sa2:anos[0];
  fillAreas('ano','area','area');fillAreas('ano2','area2','area2');
  const sn=store.get('nota');if(sn)$('nota').value=sn;
- fillUf();calc();top();geral();
+ fillUf();calc();top();
  const tot=anos.reduce((s,y)=>s+d.anos[y].total,0);
  $('lede').textContent=`Escolha o ano e a área do seu curso e digite sua nota geral para ver em que lugar você ficou entre os estudantes do Brasil que fizeram a prova. São ${fmt(tot)} notas do Enade ${anos.join(' e ')}.`;
  $('nval').textContent=anos.map(y=>`${fmt(d.anos[y].total)} notas em ${y}`).join(' e ');
@@ -277,12 +264,9 @@ $('nota').addEventListener('input',calc);
 $('uf').addEventListener('change',calc);
 $('ano').addEventListener('change',()=>{fillAreas('ano','area','area');fillUf();calc()});
 $('area').addEventListener('change',()=>{fillUf();calc()});
-$('ano2').addEventListener('change',()=>{fillAreas('ano2','area2','area2');sel.ies=null;top();geral()});
+$('ano2').addEventListener('change',()=>{fillAreas('ano2','area2','area2');sel.ies=null;top()});
 $('area2').addEventListener('change',()=>{sel.ies=null;top()});
 $('rank').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;sel.ies=sel.ies===i?null:i;top();const h=document.querySelector('#lst tr.hl');if(h&&window.innerWidth>980)h.scrollIntoView({block:'nearest'})});
-const pick=tr=>{if(!tr)return;$('area2').value=tr.dataset.a;sel.ies=null;top();$('top100').scrollIntoView()};
-$('gl').addEventListener('click',e=>pick(e.target.closest('tr.go')));
-$('gl').addEventListener('keydown',e=>{if(e.key==='Enter')pick(e.target.closest('tr.go'))});
 
 (async()=>{
  try{

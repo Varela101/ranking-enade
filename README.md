@@ -4,11 +4,12 @@ Site para consultar a posição no ranking nacional das notas do Enade, por áre
 
 **Acesse:** https://varela101.github.io/ranking-enade/
 
+> **Aviso:** este ranking compara apenas as notas individuais dos estudantes. Ele não mede a qualidade dos cursos nem das faculdades: uma faculdade com muitos participantes tende a ter mais alunos no top 100 só por isso. Para avaliar cursos, o Inep publica indicadores próprios, como o Conceito Enade e o CPC.
+
 ## O que o site mostra
 
 - **Minha posição:** escolha o ano (2025 ou 2023), a área do curso e digite a nota geral. O site mostra a posição no Brasil e, se quiser, no estado, além da distribuição das notas.
 - **Faculdades com mais alunos no top 100, por curso:** ranking das IES pela quantidade de alunos entre as 100 maiores notas de cada área, com a lista dessas notas.
-- **Líderes de cada curso:** as três faculdades com mais alunos no top 100 de cada área.
 
 ## Dados e método
 
