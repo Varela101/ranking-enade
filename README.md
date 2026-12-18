@@ -9,7 +9,8 @@ Site para consultar a posição no ranking nacional das notas do Enade, por áre
 ## O que o site mostra
 
 - **Minha posição:** escolha o ano (de 2004 a 2025), a área do curso e digite a nota geral. O site mostra a posição no Brasil e, se quiser, no estado, além da distribuição das notas.
-- **Faculdades com mais alunos no top 100, por curso:** ranking das IES pela quantidade de alunos entre as 100 maiores notas de cada área, com a lista dessas notas.
+- **Faculdades com mais alunos no top 100, por curso:** ranking das IES pela quantidade de alunos entre as 100 maiores notas de cada área, com a lista dessas notas. O ano e o curso escolhidos valem para as duas seções.
+- **Compartilhar:** botões para LinkedIn, X e WhatsApp e um link que abre o site já com o ano, o curso e a nota preenchidos.
 
 ## Como ver sua nota individual
 
@@ -36,3 +37,7 @@ A nota de cada estudante não está nos microdados (que são anônimos). Ela apa
 - `build_data.py` — gera a pasta `data` a partir dos microdados do Inep (não incluídos aqui por causa do tamanho). Requer `pandas` e `odfpy`.
 
 Para rodar localmente: `python -m http.server` nesta pasta e abra http://localhost:8000.
+
+## Autor
+
+Feito por José R Varela (UFABC) — [github.com/Varela101](https://github.com/Varela101).

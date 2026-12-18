@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ranking Enade 2004 a 2025</title>
 <meta name="claude:search" content="Site com o ranking nacional das notas do Enade de 2004 a 2025 por área de curso, a partir dos microdados do Inep. A pessoa escolhe o ano e a área, digita a nota geral (com instruções para consultá-la no Sistema Enade) e vê sua posição no Brasil e no estado, sobre um histograma da distribuição. Mostra também, para cada curso, o ranking de faculdades (IES) pelo número de alunos entre as 100 maiores notas e a lista dessas notas, em fundo azul-gelo e tinta escura com destaque rosa, com modo claro e escuro.">
+<meta name="description" content="Veja sua posição no ranking nacional das notas do Enade, de 2004 a 2025, por área de curso, com dados do Inep.">
+<meta name="author" content="José R Varela">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qual foi sua posição no Enade?">
+<meta property="og:description" content="Ranking nacional das notas do Enade de 2004 a 2025, por área de curso, com dados do Inep.">
+<meta property="og:url" content="https://varela101.github.io/ranking-enade/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -78,6 +85,14 @@ tr.hl td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 footer{border-top:1px solid var(--line)}
 footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
 .lt{font-weight:600}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px}
+.share>span{font-weight:600;font-size:15px;margin-inline-end:4px}
+.share a,.share button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font:500 15px Inter,system-ui,sans-serif}
+.share a:hover,.share button:hover{border-color:var(--acc)}
+.share svg{width:16px;height:16px;flex:none}
+.cred{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.cred b{color:var(--ink)}
+.cred a{color:var(--accs);font-weight:600}
 #nota{background:light-dark(#eef8fb,#0a2c3b)}
 .steps{max-width:75ch;margin:16px 0 0;padding-inline-start:1.4em;display:grid;gap:8px}
 .steps a,.hint a{color:var(--accs);font-weight:600}
@@ -132,7 +147,7 @@ footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
 <section class="band" id="top100">
  <div class="wrap">
   <h2 id="t2">Faculdades com mais alunos no top 100, por curso</h2>
-  <p class="sub" id="s2">Escolha o curso: as faculdades aparecem ordenadas por quantos alunos ficaram entre as 100 maiores notas do país naquele curso.</p>
+  <p class="sub" id="s2">O ano e o curso são os mesmos da seção “Minha posição”: mudar aqui muda lá também. As faculdades aparecem ordenadas por quantos alunos ficaram entre as 100 maiores notas do país naquele curso.</p>
   <p class="note">Este ranking compara apenas notas individuais de estudantes. Ele não mede a qualidade dos cursos nem das faculdades: uma faculdade grande tende a ter mais alunos no top 100 só por ter mais participantes.</p>
   <form class="pick wide" id="frm2" autocomplete="off">
    <div class="f"><label for="ano2">Ano da prova</label><select id="ano2"></select></div>
@@ -170,6 +185,7 @@ footer p,footer li{color:var(--mut);font-size:15px;max-width:80ch}
    <li>Top 100: as 100 maiores notas de cada área. Quem empatou com a 100ª nota também entra.</li>
    <li>Ordem das faculdades em cada curso: número de alunos no top 100, depois a melhor nota e a nota média desses alunos.</li>
   </ul>
+  <div class="cred"><span>Feito por <b>José R Varela</b> · UFABC</span><a href="https://github.com/Varela101">GitHub: @Varela101</a><a href="https://github.com/Varela101/ranking-enade">Código e dados do site</a></div>
  </div>
 </footer>
 
@@ -227,6 +243,29 @@ function fillAreas(yearSel,areaSel,key){
  $(areaSel).value=A[y][saved]?saved:def.id;
 }
 
+const SITE='https://varela101.github.io/ranking-enade/';
+const IC={li:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>',
+ cp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'};
+let shareTxt='',shareUrl=SITE;
+function shareHtml(a,y,x,s,tier){
+ shareUrl=`${SITE}?ano=${y}&area=${a.id}&nota=${(x/10).toFixed(1)}`;
+ shareTxt=`Fiquei em ${fmt(s.pos)}º de ${fmt(s.n)} em ${tc(a.nome)} no Enade ${y}${tier?`, no top ${fmt(tier)} nacional`:''}. Veja a sua posição no ranking nacional:`;
+ const full=shareTxt+' '+shareUrl,e=encodeURIComponent;
+ return `<div class="share"><span>Compartilhar</span>
+  <a href="https://www.linkedin.com/feed/?shareActive=true&text=${e(full)}" target="_blank" rel="noopener">${IC.li}LinkedIn</a>
+  <a href="https://x.com/intent/post?text=${e(shareTxt)}&url=${e(shareUrl)}" target="_blank" rel="noopener">${IC.x}X</a>
+  <a href="https://wa.me/?text=${e(full)}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a>
+  <button type="button" id="copy">${IC.cp}<span>Copiar link</span></button></div>`;
+}
+async function copyLink(){
+ const b=$('copy');if(!b)return;const t=b.querySelector('span');
+ try{await navigator.clipboard.writeText(shareUrl);t.textContent='Link copiado'}
+ catch(e){t.textContent='Copie: '+shareUrl}
+ setTimeout(()=>{if(t.isConnected)t.textContent='Copiar link'},2500);
+}
+
 function calc(){
  const a=cur(),x=readNota(),uf=$('uf').value,y=$('ano').value,m=meta(y);
  if(!a)return;
@@ -245,7 +284,7 @@ function calc(){
   <div><b>${pct(better)}%</b><span>tiraram nota menor</span></div>
   <div><b>${fmt(s.eq)}</b><span>${s.eq===1?'pessoa':'pessoas'} com nota ${nt(x)}</span></div>
   ${ufHtml}
- </div>${m.amostral?`<p class="hint">Em ${esc(y)} a prova foi aplicada a uma amostra dos estudantes: a posição é entre os concluintes que fizeram a prova.</p>`:''}`;
+ </div>${shareHtml(a,y,x,s,tier)}${m.amostral?`<p class="hint">Em ${esc(y)} a prova foi aplicada a uma amostra dos estudantes: a posição é entre os concluintes que fizeram a prova.</p>`:''}`;
  draw();
 }
 
@@ -275,8 +314,7 @@ function fillUf(){
 
 function top(){
  const a=cur2(),y=$('ano2').value;if(!a)return;
- store.set('ano2',y);store.set('area2'+y,$('area2').value);
- const am=meta(y).amostral?' Nesse ano a prova foi amostral: o top 100 é entre os concluintes que fizeram a prova.':'';
+  const am=meta(y).amostral?' Nesse ano a prova foi amostral: o top 100 é entre os concluintes que fizeram a prova.':'';
  $('ranksub').textContent=`${fmt(a.rank.length)} faculdades têm alunos entre as ${fmt(a.nTop)} maiores notas de ${tc(a.nome)} no Enade ${y} (de ${fmt(a.n)} participantes). Nota de corte: ${nt(a.corte)}.${am}`;
  const mx=a.rank[0].n;
  $('rank').innerHTML=a.rank.map((r,i)=>{const l=iesLabel(y,r.i);return`<button type="button" class="row${sel.ies===r.i?' on':''}" data-i="${r.i}" aria-pressed="${sel.ies===r.i}"><span class="rk">${i+1}</span><span class="nm">${esc(l.s||l.n)}<small>${esc(l.s?l.n:l.k)}${l.s&&l.k?' · '+esc(l.k):''} · melhor nota ${nt(r.b)}</small></span><span class="n">${r.n}</span><span class="bar"><i style="width:${(r.n/mx*100).toFixed(1)}%"></i></span></button>`}).join('');
@@ -285,19 +323,20 @@ function top(){
  $('lst').innerHTML=a.top.map(r=>{const l=iesLabel(y,r.i);return`<tr class="${sel.ies===r.i?'hl':''}"><td class="num">${r.p}º</td><td class="num">${nt(r.t)}</td><td>${esc(l.s?l.s+' — '+l.n:l.n)}</td><td>${esc(r.m?tc(r.m)+(r.u?' ('+r.u+')':''):r.u)}${r.e?' · EaD':''}</td></tr>`}).join('');
 }
 
-async function setYear1(){
- const y=$('ano').value;
- if(!Y[y]){$('out').innerHTML=loadingMsg();$('hist').innerHTML=''}
- try{await loadYear(y)}catch(e){$('out').innerHTML='<p class="msg">Não foi possível carregar o ano '+esc(y)+'. Recarregue a página.</p>';return}
+let urlArea=null;
+async function setYear(y){ // ano e curso são os mesmos nas duas seções
+ $('ano').value=$('ano2').value=y;
+ if(!Y[y]){$('out').innerHTML=loadingMsg();$('hist').innerHTML='';$('ranksub').textContent='Carregando…';$('rank').innerHTML='';$('lst').innerHTML=''}
+ try{await loadYear(y)}catch(e){$('out').innerHTML='<p class="msg">Não foi possível carregar o ano '+esc(y)+'. Recarregue a página.</p>';$('ranksub').textContent='';return}
  if($('ano').value!==y)return;
- fillAreas('ano','area','area');fillUf();calc();
+ if(urlArea&&A[y][urlArea])store.set('area'+y,urlArea);urlArea=null;
+ fillAreas('ano','area','area');
+ $('area2').innerHTML=$('area').innerHTML;$('area2').value=$('area').value;
+ fillUf();calc();sel.ies=null;top();
 }
-async function setYear2(){
- const y=$('ano2').value;
- if(!Y[y]){$('ranksub').textContent='Carregando…';$('rank').innerHTML='';$('lst').innerHTML=''}
- try{await loadYear(y)}catch(e){$('ranksub').textContent='Não foi possível carregar o ano '+y+'.';return}
- if($('ano2').value!==y)return;
- fillAreas('ano2','area2','area2');sel.ies=null;top();
+function setArea(id){
+ $('area').value=$('area2').value=id;
+ fillUf();calc();sel.ies=null;top();
 }
 
 async function boot(){
@@ -305,13 +344,15 @@ async function boot(){
  const opts=META.map(m=>`<option value="${m.ano}">${esc(m.ano)}</option>`).join('');
  $('ano').innerHTML=opts;$('ano2').innerHTML=opts;
  const ok=v=>META.some(m=>String(m.ano)===v);
- const sa=store.get('ano'),sa2=store.get('ano2');
- $('ano').value=ok(sa)?sa:META[0].ano;$('ano2').value=ok(sa2)?sa2:META[0].ano;
- const sn=store.get('nota');if(sn)$('nota').value=sn;
+ const sa=store.get('ano');
+ const q=new URLSearchParams(location.search),qa=q.get('ano'),qn=q.get('nota');
+ const y0=ok(qa)?qa:ok(sa)?sa:META[0].ano;
+ if(ok(qa))urlArea=q.get('area');
+ const sn=qn&&isFinite(parseFloat(qn.replace(',','.')))?qn.replace('.',','):store.get('nota');if(sn)$('nota').value=sn;
  const tot=META.reduce((s,m)=>s+m.total,0),anos=META.map(m=>m.ano);
  $('lede').textContent=`Escolha o ano e a área do seu curso e digite sua nota geral para ver em que lugar você ficou entre os concluintes do Brasil que fizeram a prova. São ${fmt(tot)} notas de ${META.length} edições do Enade, de ${Math.min(...anos)} a ${Math.max(...anos)}.`;
  $('nval').textContent=`${fmt(tot)} notas de ${META.length} edições`;
- await setYear1();setYear2();
+ await setYear(String(y0));
  const ro=new ResizeObserver(draw);ro.observe($('hist'));
 }
 
@@ -326,10 +367,11 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();calc()});
 $('frm2').addEventListener('submit',e=>e.preventDefault());
 $('nota').addEventListener('input',calc);
 $('uf').addEventListener('change',calc);
-$('ano').addEventListener('change',setYear1);
-$('area').addEventListener('change',()=>{fillUf();calc()});
-$('ano2').addEventListener('change',setYear2);
-$('area2').addEventListener('change',()=>{sel.ies=null;top()});
+$('ano').addEventListener('change',e=>setYear(e.target.value));
+$('area').addEventListener('change',e=>setArea(e.target.value));
+$('ano2').addEventListener('change',e=>setYear(e.target.value));
+$('area2').addEventListener('change',e=>setArea(e.target.value));
+$('out').addEventListener('click',e=>{if(e.target.closest('#copy'))copyLink()});
 $('rank').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;sel.ies=sel.ies===i?null:i;top();const h=document.querySelector('#lst tr.hl');if(h&&window.innerWidth>980)h.scrollIntoView({block:'nearest'})});
 boot();
 }
